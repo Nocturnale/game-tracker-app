@@ -60,3 +60,23 @@ export async function createGame(data: CreateGame): Promise<Game>{
 
   return response.json();
 }
+
+export async function updateGame({
+  id,
+  data,
+  }: {
+    id: string;
+    data: CreateGame
+  }): Promise<Game> {
+    const response = await fetch(`${API_URL}/games/${id}`, {
+      method: 'PATCH',
+      headers: {'Content-type': 'application/json'},
+      body: JSON.stringify(data),
+    });
+
+    if (!response.ok) {
+      throw new Error('Impossible de modifier le jeu')
+    }
+
+    return response.json()
+}

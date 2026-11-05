@@ -1,8 +1,9 @@
-import { useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
 import { useGame } from "../hooks/useGame";
 
 export default function GameDetailPage(){
     const { id } = useParams();
+    const navigate = useNavigate();
     
     if(!id){
         return <p>Identifiant du jeu manquant</p>
@@ -39,7 +40,9 @@ export default function GameDetailPage(){
             
             
             <div className="mt-4 flex justify-center">
-                <button className="bg-transparent hover:bg-[#6b5cb1] text-[#6b5cb1] font-semibold hover:text-white py-2 px-4 border-2 border-[#6b5cb1] hover:border-transparent rounded">
+                <button 
+                    onClick={() => navigate(`/games/${game.id}/edit`)}
+                    className="bg-transparent hover:bg-[#6b5cb1] text-[#6b5cb1] font-semibold hover:text-white py-2 px-4 border-2 border-[#6b5cb1] hover:border-transparent rounded">
                     Modifier</button>
 
             </div>
