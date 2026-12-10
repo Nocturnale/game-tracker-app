@@ -59,14 +59,30 @@ export class GamesService {
     }
     
     async update(id: string, data: UpdateGameInput){
-        const game = await this.em.findOne(Game, id)
+        const game = await this.em.findOne(Game, id, {
+            populate: ['platform'],
+        })
 
         if(!game){
             throw new NotFoundException(`Game with id ${id} not found`)
         }
 
-        Object.assign(game, data)
+        const { platformId, ...gameData } = data;
 
+
+        if (platformId) {
+            const platform = await this.em.findOne(Platform, platformId);
+
+            if(!platform) {
+                throw new NotFoundException(
+                    `Plateforme avec l'identifiant ${platformId} introuvable`,
+                  );
+                
+            }
+            game.platform = platform;
+        }
+
+        this.em.assign(game, gameData);
         await this.em.flush();
 
         return game
